@@ -102,46 +102,32 @@ Output: `inspection_report.txt` at project root with PASS/FAIL status.
 ## Project Structure
 ```
 Aircraft-Engine-Inspection/
-
+│
 ├── README.md
-
-├── requirements.txt
-
+├── requirements.txt             # ultralytics, opencv-python
 ├── .gitignore
-
-├── config.py
-
+├── config.py                    # paths and confidence threshold settings
+│
 ├── data/
-
-│   ├── data.yaml
-
-│   └── sample_frames/
-
+│   ├── data.yaml                # YOLO dataset config (9 classes: A-I)
+│   └── sample_frames/           # sample extracted frames from engine video
+│
 ├── models/
-
-│   └── best.pt
-
+│   └── best.pt                  # trained YOLOv8n weights (transfer learned)
+│
 ├── scripts/
-
-│   ├── 1_extract.py
-
-│   ├── 2_detect.py
-
-│   └── 3_verify.py
-
+│   ├── 1_extract.py             # extracts frames from input video using OpenCV
+│   ├── 2_detect.py              # runs YOLO detection, saves crops per class
+│   └── 3_verify.py              # checks detected classes, writes inspection report
+│
 ├── results/
-
-│   ├── confusion_matrix.png
-
-│   ├── BoxPR_curve.png
-
-│   ├── BoxF1_curve.png
-
-│   └── results.png
-
+│   ├── confusion_matrix.png     # per-class detection performance
+│   ├── BoxPR_curve.png          # precision-recall curve
+│   ├── BoxF1_curve.png          # F1 score curve
+│   └── results.png              # training loss and mAP curves
+│
 └── reports/
-
-└── sample_inspection_report.txt
+    └── sample_inspection_report.txt   # sample PASS/FAIL output
 ```
 ---
 
