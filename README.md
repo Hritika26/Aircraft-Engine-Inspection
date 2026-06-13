@@ -100,6 +100,7 @@ Output: `inspection_report.txt` at project root with PASS/FAIL status.
 ---
 
 ## Project Structure
+```
 Aircraft-Engine-Inspection/
 
 ├── README.md
@@ -141,7 +142,7 @@ Aircraft-Engine-Inspection/
 └── reports/
 
 └── sample_inspection_report.txt
-
+```
 ---
 
 ## Future Improvements
